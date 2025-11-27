@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  backend:
+    build: .
+    container_name: jwt-cors-backend
+    ports:
+      - "8081:8080" #[puerto del pc] : [puerto del contenedor]
+    depends_on:
+      - db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/demo_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: campus2023
+      SPRING_JPA_HUBERNATE_DDL_AUTO: update
+    networks:
+      - app-net
+  db:
+    image: postgres:16
+    container_name: postgres-jwt
+    environment:
+      POSTGRE_DB: mydb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: campus2023
+    volumes:
+       - pgdata:/var/lib/postresql/data
+    ports:
+       - "5433:5432"
+    networks:
+       - app-net
+networks:
+  app-net:
+
+volumes:
+  pgdata:
+
